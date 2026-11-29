@@ -1,0 +1,210 @@
+/* ─── Options Page Styles ───────────────────────────────────────────────────── */
+
+:root {
+  --bg: #0f0f13;
+  --card-bg: #1a1a24;
+  --card-border: rgba(255, 255, 255, 0.06);
+  --text-primary: #e8e8ef;
+  --text-secondary: #8888a0;
+  --accent: #6c5ce7;
+  --accent-hover: #7f72f0;
+  --danger: #e74c5c;
+  --danger-hover: #f25d6d;
+  --input-bg: #12121a;
+  --input-border: rgba(255, 255, 255, 0.08);
+  --input-focus-border: rgba(108, 92, 231, 0.5);
+  --success-bg: rgba(46, 213, 115, 0.12);
+  --success-text: #2ed573;
+  --error-bg: rgba(231, 76, 92, 0.12);
+  --error-text: #e74c5c;
+  --radius: 12px;
+  --transition: 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Header ─── */
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ─── Form ─── */
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 44px 12px 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  transition: border-color var(--transition);
+  outline: none;
+}
+
+.input-wrapper input:focus {
+  border-color: var(--input-focus-border);
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  opacity: 0.5;
+  transition: opacity var(--transition);
+}
+
+.toggle-btn:hover {
+  opacity: 1;
+}
+
+.hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hint a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.hint a:hover {
+  text-decoration: underline;
+}
+
+/* ─── Buttons ─── */
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-danger {
+  background: rgba(231, 76, 92, 0.15);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: rgba(231, 76, 92, 0.25);
+}
+
+/* ─── Status message ─── */
+
+.status {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  display: none;
+}
+
+.status.success {
+  display: block;
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status.error {
+  display: block;
+  background: var(--error-bg);
+  color: var(--error-text);
+}
