@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "VU",
+  "name": "vu",
   "version": "1.0.0",
-  "description": "Watches for a specific button click, captures the page, and uses Gemini to extract and answer multiple-choice questions.",
+  "description": "",
 
   "permissions": [
     "activeTab",
