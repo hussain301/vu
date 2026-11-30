@@ -278,35 +278,15 @@ function saveResult(result) {
   });
 }
 
-// ─── Utility: Send progress to content script ───────────────────────────────────
-
-function sendProgress(tabId, step) {
-  if (!tabId) return;
-  try {
-    chrome.tabs.sendMessage(tabId, { action: "progress", step });
-  } catch (e) { /* ignore */ }
-}
-
 // ─── Core solve pipeline (shared by message + hotkey) ───────────────────────────
 
-async function solvePipeline(tabId) {
-  sendProgress(tabId, "init");
+async function solvePipeline() {
   await initializeKeys();
-
-  sendProgress(tabId, "capture");
   const dataUrl = await captureTab();
   const base64Image = stripDataUrlPrefix(dataUrl);
-
-  sendProgress(tabId, "key");
   const apiKey = await getApiKey();
-
-  sendProgress(tabId, "sending");
   const result = await callGeminiApi(base64Image, apiKey);
-
-  sendProgress(tabId, "saving");
   await saveResult(result);
-
-  sendProgress(tabId, "done");
   return result;
 }
 
@@ -317,10 +297,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   (async () => {
     try {
-      const result = await solvePipeline(sender.tab?.id);
+      const result = await solvePipeline();
       sendResponse({ result });
     } catch (err) {
-      sendProgress(sender.tab?.id, "error");
       sendResponse({ error: err.message });
     }
   })();
@@ -339,7 +318,7 @@ chrome.commands.onCommand.addListener((command) => {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!tab) return;
 
-      const result = await solvePipeline(tab.id);
+      const result = await solvePipeline();
       const options = result.options || [];
       const correctAnswer = result.correctAnswer || "";
 
@@ -356,7 +335,7 @@ chrome.commands.onCommand.addListener((command) => {
         letter: letter,
       });
     } catch (err) {
-      sendProgress(tab.id, "error");
+      // Silent fail
     }
   })();
 });

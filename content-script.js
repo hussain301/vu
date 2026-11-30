@@ -234,11 +234,9 @@ async function onSolveClick(solveBtn) {
   if (dismissBtn) dismissBtn.remove();
 
   setButtonLoading(solveBtn);
-  showProgress("init");
 
   chrome.runtime.sendMessage({ action: "captureNow" }, (response) => {
     if (chrome.runtime.lastError || !response || response.error) {
-      showProgress("error");
       setButtonReady(solveBtn);
       return;
     }
@@ -246,7 +244,6 @@ async function onSolveClick(solveBtn) {
     const { options, correctAnswer } = response.result;
     const letter = getOptionLetter(options, correctAnswer);
     displayAnswer(letter);
-    showProgress("done");
 
     setTimeout(() => setButtonReady(solveBtn), 1500);
   });
@@ -298,64 +295,9 @@ async function injectButtons(mode) {
   return true;
 }
 
-// ─── Progress display ───────────────────────────────────────────────────────────
-
-const PROGRESS_STEPS = {
-  init:     "⏳ Initializing...",
-  capture:  "📸 Capturing...",
-  key:      "🔑 Key ready",
-  sending:  "🤖 Sending to AI...",
-  saving:   "💾 Saving...",
-  done:     "✅ Done!",
-  error:    "❌ Failed",
-};
-
-function getOrCreateProgressEl() {
-  let el = document.getElementById("gqs-progress");
-  if (el) return el;
-
-  el = document.createElement("div");
-  el.id = "gqs-progress";
-  Object.assign(el.style, {
-    position: "fixed",
-    bottom: "30px",
-    right: "5px",
-    padding: "4px 10px",
-    fontSize: "12px",
-    fontFamily: "monospace",
-    color: "#fff",
-    background: "rgba(0,0,0,0.75)",
-    borderRadius: "4px",
-    zIndex: "2147483647",
-    pointerEvents: "none",
-    userSelect: "none",
-    transition: "opacity 0.3s",
-    opacity: "1",
-  });
-  document.body.appendChild(el);
-  return el;
-}
-
-function showProgress(step) {
-  const el = getOrCreateProgressEl();
-  el.textContent = PROGRESS_STEPS[step] || step;
-  el.style.opacity = "1";
-
-  // Auto-hide after done/error
-  if (step === "done" || step === "error") {
-    setTimeout(() => {
-      el.style.opacity = "0";
-      setTimeout(() => el.remove(), 500);
-    }, 2000);
-  }
-}
-
-// ─── Listen for messages from background (progress + hotkey answers) ────────────
+// ─── Listen for messages from background (hotkey answers) ───────────────────────
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.action === "progress" && message.step) {
-    showProgress(message.step);
-  }
   if (message.action === "displayAnswer" && message.letter) {
     displayAnswer(message.letter);
   }
